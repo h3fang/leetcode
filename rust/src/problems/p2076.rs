@@ -56,9 +56,8 @@ impl Solution {
                 } else {
                     let mut valid = true;
                     for r in &restrictions {
-                        if (dsu.find(r[0] as usize) == px && dsu.find(r[1] as usize) == py)
-                            || (dsu.find(r[1] as usize) == px && dsu.find(r[0] as usize) == py)
-                        {
+                        let (u, v) = (dsu.find(r[0] as usize), dsu.find(r[1] as usize));
+                        if (u, v) == (px, py) || (v, u) == (px, py) {
                             valid = false;
                             break;
                         }
