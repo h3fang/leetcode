@@ -1,31 +1,35 @@
+pub struct Solution;
+
 use std::collections::HashMap;
 
-pub struct Solution;
+fn dfs(g: &mut HashMap<i32, Vec<i32>>, curr: i32, result: &mut Vec<Vec<i32>>) {
+    if let Some(children) = g.get_mut(&curr) {
+        let children = children as *mut Vec<i32>;
+        while let Some(n) = unsafe { (*children).pop() } {
+            dfs(g, n, result);
+            result.push(vec![curr, n]);
+        }
+    }
+}
 
 impl Solution {
     pub fn valid_arrangement(pairs: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
-        fn dfs(g: &mut HashMap<i32, Vec<i32>>, curr: i32, result: &mut Vec<Vec<i32>>) {
-            if let Some(children) = g.get_mut(&curr) {
-                let children = children as *mut Vec<i32>;
-                while let Some(n) = unsafe { (*children).pop() } {
-                    dfs(g, n, result);
-                    result.push(vec![curr, n]);
-                }
-            }
-        }
-        let mut g: HashMap<i32, Vec<i32>> = HashMap::new();
-        let mut degree: HashMap<i32, (usize, usize)> = HashMap::new();
+        let n = pairs.len();
+        let mut g: HashMap<i32, Vec<i32>> = HashMap::with_capacity(n + 1);
+        let mut degree: HashMap<i32, (u32, u32)> = HashMap::with_capacity(n + 1);
         for p in &pairs {
             g.entry(p[0]).or_default().push(p[1]);
             degree.entry(p[0]).or_default().1 += 1;
             degree.entry(p[1]).or_default().0 += 1;
         }
+
         let start = degree
             .iter()
             .find(|(_, v)| v.1 == v.0 + 1)
             .map(|e| e.0)
-            .cloned()
+            .copied()
             .unwrap_or(pairs[0][0]);
+
         let mut result = vec![];
         dfs(&mut g, start, &mut result);
         result.reverse();
