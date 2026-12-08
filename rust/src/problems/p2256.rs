@@ -2,26 +2,17 @@ pub struct Solution;
 
 impl Solution {
     pub fn minimum_average_difference(nums: Vec<i32>) -> i32 {
-        let n = nums.len();
-        let mut pre = vec![0; n + 1];
-        let mut suf = vec![0; n + 1];
-        for i in 0..n {
-            pre[i + 1] = pre[i] + nums[i] as i64;
-        }
+        let n = nums.len() as i64;
+        let total: i64 = nums.iter().map(|&x| i64::from(x)).sum();
+        let (mut result, mut min, mut suf) = (n - 1, total / n, 0);
 
-        for i in (0..n).rev() {
-            suf[i] = suf[i + 1] + nums[i] as i64;
-        }
-        let mut result = 0;
-        let mut min = i64::MAX;
-        for i in 0..n {
-            let mut avg = pre[i + 1] / (i as i64 + 1);
-            if n > i + 1 {
-                avg = (avg - suf[i + 1] / (n - i - 1) as i64).abs();
-            }
-            if avg < min {
+        for (i, &x) in nums.iter().enumerate().skip(1).rev() {
+            let i = i as i64;
+            suf += x as i64;
+            let avg = ((total - suf) / i - suf / (n - i)).abs();
+            if avg <= min {
                 min = avg;
-                result = i;
+                result = i - 1;
             }
         }
         result as i32
