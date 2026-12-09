@@ -1,10 +1,19 @@
 pub struct Solution;
 
+fn index(c: u8) -> usize {
+    match c {
+        b'a'..=b'z' => usize::from(c - b'a'),
+        b'A'..=b'Z' => usize::from(c - b'A') + 26,
+        b'0'..=b'9' => usize::from(c - b'0') + 52,
+        _ => unreachable!(),
+    }
+}
+
 impl Solution {
     pub fn match_replacement(s: String, sub: String, mappings: Vec<Vec<char>>) -> bool {
-        let mut map = vec![[false; 256]; 256];
+        let mut map = [0u64; 62];
         for e in mappings {
-            map[e[0] as usize][e[1] as usize] = true;
+            map[index(e[0] as u8)] |= 1 << index(e[1] as u8);
         }
 
         let s = s.as_bytes();
@@ -12,15 +21,11 @@ impl Solution {
         let m = s.len();
         let n = sub.len();
         for j in 0..m - n + 1 {
-            let mut valid = true;
-            for (a, b) in s[j..j + n].iter().zip(sub) {
-                if a == b || map[*b as usize][*a as usize] {
-                    continue;
-                }
-                valid = false;
-                break;
-            }
-            if valid {
+            if s[j..j + n]
+                .iter()
+                .zip(sub)
+                .all(|(&a, &b)| a == b || map[index(b)] & (1 << index(a)) > 0)
+            {
                 return true;
             }
         }
