@@ -919,6 +919,7 @@ pub mod p229;
 pub mod p2290;
 pub mod p2293;
 pub mod p2294;
+pub mod p2295;
 pub mod p2296;
 pub mod p2299;
 pub mod p23;
