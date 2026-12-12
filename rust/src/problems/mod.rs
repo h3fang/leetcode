@@ -1735,6 +1735,7 @@ pub mod p3723;
 pub mod p3727;
 pub mod p373;
 pub mod p3731;
+pub mod p3732;
 pub mod p3734;
 pub mod p3736;
 pub mod p3737;
