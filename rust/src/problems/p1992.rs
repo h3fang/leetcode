@@ -3,7 +3,7 @@ pub struct Solution;
 impl Solution {
     pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
         let (m, n) = (land.len(), land[0].len());
-        let mut result = vec![];
+        let mut result = Vec::with_capacity(m * n);
         for (i, r) in land.iter().enumerate() {
             for (j, &c) in r.iter().enumerate() {
                 if c == 0 || (i > 0 && land[i - 1][j] == 1) || (j > 0 && r[j - 1] == 1) {
