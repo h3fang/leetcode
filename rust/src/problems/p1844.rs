@@ -3,7 +3,7 @@ pub struct Solution;
 impl Solution {
     pub fn replace_digits(mut s: String) -> String {
         let b = unsafe { s.as_bytes_mut() };
-        for w in b.chunks_exact_mut(2) {
+        for w in b.as_chunks_mut::<2>().0 {
             w[1] = w[0] + w[1] - b'0';
         }
         s
