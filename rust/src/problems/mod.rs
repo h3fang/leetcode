@@ -1771,6 +1771,7 @@ pub mod p3867;
 pub mod p387;
 pub mod p3870;
 pub mod p3871;
+pub mod p3872;
 pub mod p3875;
 pub mod p3876;
 pub mod p388;
