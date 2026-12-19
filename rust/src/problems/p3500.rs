@@ -39,6 +39,6 @@ mod tests {
         let nums: Vec<i32> = vec![4, 8, 5, 1, 14, 2, 2, 12, 1];
         let cost: Vec<i32> = vec![7, 2, 8, 4, 2, 2, 1, 1, 2];
         let k: i32 = 7;
-        assert_eq!(110, Solution::minimum_cost(nums, cost, k));
+        assert_eq!(985, Solution::minimum_cost(nums, cost, k));
     }
 }
