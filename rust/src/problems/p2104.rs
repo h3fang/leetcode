@@ -1,19 +1,40 @@
 pub struct Solution;
 
-impl Solution {
-    pub fn sub_array_ranges(nums: Vec<i32>) -> i64 {
-        let n = nums.len();
-        let mut result = 0;
-        for i in 0..n {
-            let mut min = nums[i];
-            let mut max = nums[i];
-            for &e in &nums[i + 1..] {
-                min = min.min(e);
-                max = max.max(e);
-                result += (max - min) as i64;
-            }
+fn solve(nums: &[i32]) -> i64 {
+    let n = nums.len();
+    let mut left = vec![0; n];
+    let mut right = vec![n; n];
+
+    let mut s = Vec::with_capacity(n);
+    s.push(-1);
+
+    for (i, &x) in nums.iter().enumerate() {
+        while s.len() > 1 && nums[*s.last().unwrap() as usize] < x {
+            let j = s.pop().unwrap();
+            right[j as usize] = i;
         }
-        result
+        left[i] = *s.last().unwrap();
+        s.push(i as i32);
+    }
+
+    let mut ans = 0;
+
+    for (i, &x) in nums.iter().enumerate() {
+        ans += (i as i64 - left[i] as i64) * (right[i] as i64 - i as i64) * x as i64;
+    }
+
+    ans
+}
+
+impl Solution {
+    pub fn sub_array_ranges(mut nums: Vec<i32>) -> i64 {
+        let ans = solve(&nums);
+
+        for x in nums.iter_mut() {
+            *x = -*x;
+        }
+
+        ans + solve(&nums)
     }
 }
 
