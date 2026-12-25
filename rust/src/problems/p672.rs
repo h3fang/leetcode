@@ -4,29 +4,32 @@ use std::collections::HashSet;
 
 impl Solution {
     pub fn flip_lights(n: i32, presses: i32) -> i32 {
-        let mut seen = HashSet::new();
-        for i in 0..16 {
-            let mut arr = [0; 4];
-            for (j, a) in arr.iter_mut().enumerate() {
-                *a = (i >> j) & 1;
-            }
-            let s = arr.iter().sum::<i32>();
-            if s % 2 != presses % 2 || s > presses {
+        let mask: u16 = (1 << n.min(6)) - 1;
+        let flips = [
+            0b111111 & mask,
+            0b101010 & mask,
+            0b010101 & mask,
+            0b001001 & mask,
+        ];
+        let mut s = HashSet::with_capacity(mask as usize + 1);
+
+        for i in 0..16u16 {
+            let k = i.count_ones() as i32;
+
+            if !(k <= presses && (presses - k) % 2 == 0) {
                 continue;
             }
-            let mut status = arr[0] ^ arr[1] ^ arr[3];
-            if n >= 2 {
-                status |= (arr[0] ^ arr[1]) << 1;
+
+            let mut state = 0;
+            for (j, &flip) in flips.iter().enumerate() {
+                if (i >> j) & 1 == 1 {
+                    state ^= flip;
+                }
             }
-            if n >= 3 {
-                status |= (arr[0] ^ arr[2]) << 2;
-            }
-            if n >= 4 {
-                status |= (arr[0] ^ arr[1] ^ arr[3]) << 3;
-            }
-            seen.insert(status);
+            s.insert(state);
         }
-        seen.len() as i32
+
+        s.len() as i32
     }
 }
 
