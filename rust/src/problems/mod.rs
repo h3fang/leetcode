@@ -1766,6 +1766,7 @@ pub mod p383;
 pub mod p3838;
 pub mod p384;
 pub mod p3841;
+pub mod p3842;
 pub mod p385;
 pub mod p386;
 pub mod p3863;
