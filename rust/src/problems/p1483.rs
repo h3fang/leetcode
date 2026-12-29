@@ -23,6 +23,7 @@ impl TreeAncestor {
 
     pub fn get_kth_ancestor(&self, mut node: i32, k: i32) -> i32 {
         let n = 32 - k.leading_zeros() as usize;
+        #[allow(clippy::needless_range_loop)]
         for j in 0..n {
             if (k >> j) & 1 == 1 {
                 node = self.ancestors[node as usize][j];

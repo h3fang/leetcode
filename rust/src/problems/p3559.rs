@@ -49,6 +49,7 @@ impl Lca {
 
     fn kth_ancestor(&self, mut x: i32, k: i32) -> i32 {
         let bits = 32 - k.leading_zeros() as usize;
+        #[allow(clippy::needless_range_loop)]
         for i in 0..bits {
             if (k >> i) & 1 == 1 {
                 x = self.pa[x as usize][i];
