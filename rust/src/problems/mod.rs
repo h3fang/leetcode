@@ -1641,6 +1641,7 @@ pub mod p3522;
 pub mod p3523;
 pub mod p3524;
 pub mod p3525;
+pub mod p3530;
 pub mod p3531;
 pub mod p3532;
 pub mod p3534;
