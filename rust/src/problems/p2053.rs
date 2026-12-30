@@ -1,27 +1,23 @@
-use std::collections::HashSet;
-
 pub struct Solution;
+
+use std::collections::HashMap;
 
 impl Solution {
     pub fn kth_distinct(arr: Vec<String>, mut k: i32) -> String {
-        let mut curr = HashSet::new();
-        let mut dup = HashSet::new();
+        let n = arr.len();
+        let mut m = HashMap::with_capacity(n);
         for s in &arr {
-            if curr.contains(&s) {
-                dup.insert(s);
-            } else {
-                curr.insert(s);
-            }
+            *m.entry(s.as_str()).or_insert(0) += 1;
         }
         for s in &arr {
-            if !dup.contains(s) {
+            if m.get(s.as_str()).is_some_and(|&c| c == 1) {
                 k -= 1;
                 if k == 0 {
                     return s.to_string();
                 }
             }
         }
-        "".to_string()
+        String::new()
     }
 }
 
