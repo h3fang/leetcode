@@ -7,21 +7,20 @@ impl Solution {
     fn isBadVersion(&self, versions: i32) -> bool {
         versions >= self.bad
     }
+}
 
+impl Solution {
     pub fn first_bad_version(&self, n: i32) -> i32 {
-        let mut a = 1;
-        let mut b = n;
-        let mut result = n;
-        while a <= b {
-            let v = a + (b - a) / 2;
+        let (mut l, mut r) = (0, n);
+        while l + 1 < r {
+            let v = l.midpoint(r);
             if self.isBadVersion(v) {
-                result = v;
-                b = v - 1;
+                r = v;
             } else {
-                a = v + 1;
+                l = v;
             }
         }
-        result
+        r
     }
 }
 
