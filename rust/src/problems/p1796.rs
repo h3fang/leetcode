@@ -2,20 +2,20 @@ pub struct Solution;
 
 impl Solution {
     pub fn second_highest(s: String) -> i32 {
-        let mut seen = [false; 10];
-        for &b in s.as_bytes() {
+        let (mut max1, mut max2) = (-1, -1);
+
+        for b in s.bytes() {
             if b.is_ascii_digit() {
-                let d = b - b'0';
-                seen[d as usize] = true;
+                let d = (b - b'0') as i32;
+                if d > max1 {
+                    (max1, max2) = (d, max1);
+                } else if d < max1 && d > max2 {
+                    max2 = d;
+                }
             }
         }
-        seen.iter()
-            .enumerate()
-            .rev()
-            .filter(|&(_, &s)| s)
-            .nth(1)
-            .map(|e| e.0 as i32)
-            .unwrap_or(-1)
+
+        max2
     }
 }
 
